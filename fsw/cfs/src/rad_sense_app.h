@@ -3,6 +3,7 @@
 
 #include "cfe.h"
 #include "rad_sense_events.h"
+#include "rad_sense_msg.h"
 
 #define RAD_SENSE_MAJOR_VERSION 1
 #define RAD_SENSE_MINOR_VERSION 0
@@ -16,7 +17,11 @@
 
 typedef struct
 {
-    uint32 RunStatus; /* App run status for controlling the application state */
+    // App run status for controlling the application state.
+    uint32 RunStatus;
+
+    // Housekeeping telemetry packet.
+    RAD_SENSE_Hk_tlm_t HkTelemetryPkt;
 
 } RAD_SENSE_AppData_t;
 
