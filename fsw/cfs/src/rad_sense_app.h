@@ -4,6 +4,7 @@
 #include "cfe.h"
 #include "rad_sense_events.h"
 #include "rad_sense_msg.h"
+#include "rad_sense_msgids.h"
 
 #define RAD_SENSE_MAJOR_VERSION 1
 #define RAD_SENSE_MINOR_VERSION 0
@@ -20,6 +21,11 @@ typedef struct
     // App run status for controlling the application state.
     uint32 RunStatus;
 
+    // Pipe ID to use for housekeeping commands.
+    CFE_SB_PipeId_t HkPipe;
+    // Message buffer for the housekeeping message from the software bus.
+    CFE_SB_Buffer_t *HkBuffer;
+
     // Housekeeping telemetry packet.
     RAD_SENSE_Hk_tlm_t HkTelemetryPkt;
 
@@ -27,5 +33,6 @@ typedef struct
 
 void RAD_SENSE_AppMain(void);
 int32 RAD_SENSE_AppInit(void);
+void RAD_SENSE_ProcessHkPacket(void);
 
 #endif /* RAD_SENSE_APP_H */

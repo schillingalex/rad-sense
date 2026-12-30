@@ -4,6 +4,16 @@
 #include "cfe.h"
 
 /*
+ * Generic "no arguments" command type definition.
+ */
+typedef struct
+{
+    // Every command requires a header used to identify it.
+    CFE_MSG_CommandHeader_t CmdHeader;
+
+} RAD_SENSE_NoArgs_cmd_t;
+
+/*
  * Rad-sense housekeeping type definition
  */
 typedef struct
@@ -15,6 +25,6 @@ typedef struct
     double                    AccumulatedDose;
 
 } __attribute__((packed)) RAD_SENSE_Hk_tlm_t;
-#define RAD_SENSE_HK_TLM_LNGTH sizeof(RAD_SENSE_Hk_tlm_t)
+#define RAD_SENSE_HK_TLM_LENGTH sizeof(RAD_SENSE_Hk_tlm_t)
 
 #endif /* RAD_SENSE_MSG_H */
