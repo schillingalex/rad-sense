@@ -134,8 +134,19 @@ void RAD_SENSE_ProcessHkPacket(void)
         if (MsgSize != RAD_SENSE_NOARGS_CMD_LENGTH)
         {
             CFE_EVS_SendEvent(RAD_SENSE_MSGSIZE_ERR_EID, CFE_EVS_EventType_ERROR,
-                              "RAD_SENSE: HK message size mismatch: expected = %d, observed = %d",
+                              "RAD_SENSE: HK message size mismatch: expected = %zu, observed = %zu",
                               RAD_SENSE_NOARGS_CMD_LENGTH, MsgSize);
+            return;
+        }
+
+        // Confirm the function code is the only one we defined.
+        CFE_MSG_FcnCode_t FcnCode = 0;
+        CFE_MSG_GetFcnCode(&RAD_SENSE_AppData.HkBuffer->Msg, &FcnCode);
+        if (FcnCode != RAD_SENSE_REQ_HK_TLM)
+        {
+            CFE_EVS_SendEvent(RAD_SENSE_FCNCODE_ERR_EID, CFE_EVS_EventType_ERROR,
+                              "RAD_SENSE: HK message FcnCode mismatch: expected = %u, observed = %u",
+                              (unsigned int)RAD_SENSE_REQ_HK_TLM, (unsigned int)FcnCode);
             return;
         }
     }
