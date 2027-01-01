@@ -4,6 +4,11 @@
 #include "cfe.h"
 
 /*
+ * Telemetry Request Command Codes.
+ */
+#define RAD_SENSE_REQ_HK_TLM 0
+
+/*
  * Generic "no arguments" command type definition.
  */
 typedef struct
@@ -12,6 +17,7 @@ typedef struct
     CFE_MSG_CommandHeader_t CmdHeader;
 
 } RAD_SENSE_NoArgs_cmd_t;
+#define RAD_SENSE_NOARGS_CMD_LENGTH sizeof(RAD_SENSE_NoArgs_cmd_t)
 
 /*
  * Rad-sense housekeeping type definition

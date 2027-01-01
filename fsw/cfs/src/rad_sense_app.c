@@ -128,6 +128,16 @@ void RAD_SENSE_ProcessHkPacket(void)
 
     if (CFE_SB_MsgIdToValue(MsgId) == RAD_SENSE_REQ_HK_MID)
     {
+        // Confirm the message size is equal to a no-arguments command.
+        CFE_MSG_Size_t MsgSize = 0;
+        CFE_MSG_GetSize(&RAD_SENSE_AppData.HkBuffer->Msg, &MsgSize);
+        if (MsgSize != RAD_SENSE_NOARGS_CMD_LENGTH)
+        {
+            CFE_EVS_SendEvent(RAD_SENSE_MSGSIZE_ERR_EID, CFE_EVS_EventType_ERROR,
+                              "RAD_SENSE: HK message size mismatch: expected = %d, observed = %d",
+                              RAD_SENSE_NOARGS_CMD_LENGTH, MsgSize);
+            return;
+        }
     }
     return;
 }
