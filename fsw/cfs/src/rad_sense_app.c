@@ -149,6 +149,12 @@ void RAD_SENSE_ProcessHkPacket(void)
                               (unsigned int)RAD_SENSE_REQ_HK_TLM, (unsigned int)FcnCode);
             return;
         }
+
+        RAD_SENSE_AppData.HkTelemetryPkt.HkRequestCount += 1;
+
+        // Timestamp and publish housekeeping packet.
+        CFE_SB_TimeStampMsg((CFE_MSG_Message_t *)&RAD_SENSE_AppData.HkTelemetryPkt);
+        CFE_SB_TransmitMsg((CFE_MSG_Message_t *)&RAD_SENSE_AppData.HkTelemetryPkt, true);
     }
     return;
 }
